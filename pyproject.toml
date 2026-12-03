@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "architector"
+version = "0.1.0"
+description = "Generate repository documentation with multi-provider AI agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+keywords = ["documentation", "architecture", "openai", "gemini", "openrouter", "mermaid", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Documentation",
+  "Topic :: Software Development :: Documentation",
+]
+dependencies = [
+  "typer>=0.12.0",
+  "rich>=13.7.0",
+  "langgraph>=0.2.0",
+  "google-genai>=1.0.0",
+  "openai>=1.40.0,<3",
+  "pydantic>=2.7.0",
+  "pathspec>=0.12.0",
+  "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.6.0",
+  "build>=1.2.0",
+  "twine>=5.1.0",
+]
+
+[project.scripts]
+architector = "architector.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/architector"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
